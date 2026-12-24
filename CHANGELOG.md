@@ -8,6 +8,7 @@ by [keep a changelog](https://keepachangelog.com/en/1.0.0/)
 ### Changed
 
 - Updated to Ghidra 12.2: requires a Java 25 JDK and Gradle 9.8 (the committed Gradle wrapper now pins 9.8)
+- Map RISC-V chips (C2/C3/C5/C6/H2/P4) to the non-deprecated `RISCV:LE:32:default` language; Ghidra 12 deprecated the per-variant `RV32IMC` ID (both resolve to the same `riscv.ilp32d.sla`, so disassembly is unchanged)
 - Corrected the supported-chips list in the README (added S3 and the partially supported C2/C6/H2/P4/C5)
 
 ### Fixed
