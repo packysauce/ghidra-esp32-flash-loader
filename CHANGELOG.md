@@ -8,6 +8,7 @@ by [keep a changelog](https://keepachangelog.com/en/1.0.0/)
 ### Changed
 
 - Updated to Ghidra 12.2: requires a Java 25 JDK and Gradle 9.8 (the committed Gradle wrapper now pins 9.8)
+- Corrected the supported-chips list in the README (added S3 and the partially supported C2/C6/H2/P4/C5)
 
 ### Fixed
 
