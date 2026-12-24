@@ -39,15 +39,10 @@ public enum ESP32Chip {
         // Taken from the SVD files
         return switch (this) {
             case ESP32, ESP32S3, ESP32S2 -> new LanguageCompilerSpecPair("Xtensa:LE:32:default", "default");
-            case ESP32C3, ESP32C2 -> new LanguageCompilerSpecPair("RISCV:LE:32:RV32IMC", "gcc");
-            // C6 has IMAC extensions, but we don't have a language spec for that in Ghidra
-            case ESP32C6 -> new LanguageCompilerSpecPair("RISCV:LE:32:RV32IMC", "gcc");
-            // H2 has IMAC extensions, but we don't have a language spec for that in Ghidra
-            case ESP32H2 -> new LanguageCompilerSpecPair("RISCV:LE:32:RV32IMC", "gcc");
-            // P4 has IMAFC extensions, but we don't have a language spec for that in Ghidra
-            case ESP32P4 -> new LanguageCompilerSpecPair("RISCV:LE:32:RV32IMC", "gcc");
-            // We do not have an SVD file currently but assume this is the same as other C models
-            case ESP32C5 -> new LanguageCompilerSpecPair("RISCV:LE:32:RV32IMC", "gcc");
+            // Ghidra 12 replaced the per-variant RISCV languages (e.g. RV32IMC, now deprecated)
+            // with a single default language; both use the same riscv.ilp32d.sla
+            case ESP32C3, ESP32C2, ESP32C6, ESP32H2, ESP32P4, ESP32C5 ->
+                new LanguageCompilerSpecPair("RISCV:LE:32:default", "gcc");
             default -> null;
         };
     }
