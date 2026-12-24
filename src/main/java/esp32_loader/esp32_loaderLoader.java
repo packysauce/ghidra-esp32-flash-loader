@@ -634,8 +634,8 @@ public class esp32_loaderLoader extends AbstractLibrarySupportLoader {
         if (parsedFlash != null) {
             list.add(new PartitionOption(parsedFlash));
         }
-        list.add(new Option("Load ROM ELF", true));
-        list.add(new Option("Load SVD", true));
+        list.add(Option.newBoolean("Load ROM ELF").value(true).build());
+        list.add(Option.newBoolean("Load SVD").value(true).build());
 
         return list;
     }

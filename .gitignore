@@ -100,3 +100,6 @@ gradle.properties
 hs_err_pid*
 
 .idea
+
+# Gradle wrapper jar must be committed so ./gradlew works from a fresh clone
+!gradle/wrapper/gradle-wrapper.jar

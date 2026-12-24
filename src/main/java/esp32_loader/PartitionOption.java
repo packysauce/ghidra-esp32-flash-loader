@@ -2,19 +2,20 @@ package esp32_loader;
 
 import docking.widgets.combobox.GComboBox;
 import esp32_loader.flash.ESP32Flash;
-import ghidra.app.util.Option;
+import ghidra.app.util.AddressFactoryService;
+import ghidra.app.util.importer.options.StringOption;
 
 import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 
-public class PartitionOption extends Option implements ItemListener {
+public class PartitionOption extends StringOption implements ItemListener {
 
     ESP32Flash parsedFlash;
     GComboBox<String> cb = new GComboBox<String>();
 
     public PartitionOption(ESP32Flash parsedFlash) {
-        super("App Partition", "factory", String.class, "-partition");
+        super("App Partition", "factory", "-partition", null, null, false, null);
         this.setValue(this.processPartitions(parsedFlash));
         this.parsedFlash = parsedFlash;
     }
@@ -51,7 +52,7 @@ public class PartitionOption extends Option implements ItemListener {
     }
 
     @Override
-    public Component getCustomEditorComponent() {
+    public Component getCustomEditorComponent(AddressFactoryService addressFactoryService) {
         return this.cb;
     }
 
@@ -60,7 +61,7 @@ public class PartitionOption extends Option implements ItemListener {
     }
 
     @Override
-    public Option copy() {
+    public PartitionOption copy() {
         PartitionOption opt = new PartitionOption(parsedFlash);
         opt.setValue(this.getValue());
         return opt;

@@ -2,15 +2,12 @@ package esp32_loader.datatype;
 
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.StructConverter;
-import ghidra.app.util.bin.format.Writeable;
 import ghidra.program.model.data.*;
-import ghidra.util.DataConverter;
 import ghidra.util.exception.DuplicateNameException;
 
 import java.io.IOException;
-import java.io.RandomAccessFile;
 
-public class EspAppDesc implements StructConverter, Comparable<EspAppDesc>, Writeable {
+public class EspAppDesc implements StructConverter, Comparable<EspAppDesc> {
     long magic_word;
     long secure_version;
     int[] reserv1;
@@ -25,11 +22,6 @@ public class EspAppDesc implements StructConverter, Comparable<EspAppDesc>, Writ
     public EspAppDesc(BinaryReader reader) throws IOException {
         magic_word = reader.readNextUnsignedInt();
         secure_version = reader.readNextUnsignedInt();
-    }
-
-    @Override
-    public void write(RandomAccessFile raf, DataConverter dc) throws IOException {
-        // TODO Auto-generated method stub
     }
 
     @Override

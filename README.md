@@ -31,6 +31,8 @@ It also includes several SVD-related scripts
 The extension can be built using gradle.
 The following commands will build the extension and store it in the `dist/` directory.
 
+Building against Ghidra 12.2 requires a **Java 25 JDK** (Ghidra 12.2's minimum) and **Gradle 9.8** (the included wrapper `./gradlew` takes care of the Gradle version).
+
 *Please adjust the installation directory to your Ghidra directory*
 
 ```bash
@@ -38,7 +40,7 @@ The following commands will build the extension and store it in the `dist/` dire
 # GHIDRA_INSTALL_DIR=/var/lib/flatpak/app/org.ghidra_sre.Ghidra/current/active/files/lib/ghidra
 export GHIDRA_INSTALL_DIR=/opt/ghidra/
 
-gradle
+./gradlew
 ```
 
 Now you can install the extension as described above just select the zip file in the `dist/` directory.
