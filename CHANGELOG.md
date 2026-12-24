@@ -5,6 +5,14 @@ by [keep a changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## Unreleased
 
+### Changed
+
+- Updated to Ghidra 12.2: requires a Java 25 JDK and Gradle 9.8 (the committed Gradle wrapper now pins 9.8)
+
+### Fixed
+
+- Ported to the Ghidra 12.2 loader/option API: dropped the removed `Writeable` interface, `PartitionOption` now extends `StringOption` and overrides the new `getCustomEditorComponent(AddressFactoryService)` signature, and the boolean options use the new `Option` builder API (the old `Option` constructors are deprecated for removal in 12.3)
+
 ## [v1.0.0](https://github.com/saibotk/ghidra-esp32-flash-loader/tree/v1.0.0) (2024-11-04)
 
 ### Added
